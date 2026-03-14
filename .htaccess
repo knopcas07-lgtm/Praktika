@@ -1,0 +1,18 @@
+
+Options -Indexes
+<FilesMatch "\.(env|ini|log|conf|sql)$">
+    Require all denied
+</FilesMatch>
+<Files config.php>
+    Require all denied
+</Files>
+<FilesMatch "db.php">
+    Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+<IfModule mod_headers.c>
+    Header always append X-Frame-Options SAMEORIGIN
+</IfModule>
+ServerSignature Off

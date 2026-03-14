@@ -1,0 +1,635 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.header {
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo a {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0e0872;
+    text-decoration: none;
+}
+
+.nav ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: #0e0872;
+}
+
+.btn, .btn-add-post {
+    background: #0e0872;
+    color: white !important;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.admin-page .btn-add-post {
+    margin-bottom: 30px !important;
+    display: inline-block;
+}
+
+.btn:hover {
+    background: #0e0872;
+}
+
+.btn-outline,
+.btn-danger {
+    display: inline-block; 
+}
+
+.btn-danger {
+    margin-top: 10px; 
+}
+
+.btn-outline {
+    border: 1px solid #0e0872;
+    padding: 8px 14px;
+    border-radius: 6px;
+    color: #0e0872 !important;
+    text-decoration: none;
+}
+
+.btn-outline:hover {
+    background: #0e0872;
+    color: white !important;
+}
+
+.btn-danger {
+    background: #ef4444;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.btn-danger:hover {
+    background: #dc2626;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+}
+
+.footer {
+    background: #000612;
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 60px;
+}
+
+.footer p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.burger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.burger span {
+    width: 25px;
+    height: 3px;
+    background: #333;
+    border-radius: 3px;
+}
+
+.form {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    margin: 20px auto;
+}
+
+.form h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 24px;
+    color: #000612;
+}
+
+.form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form input,
+.form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form input:focus,
+.form textarea:focus {
+    outline: none;
+    border-color: #000612;
+    box-shadow: 0 0 5px rgba(79,70,229,0.3);
+}
+
+.form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.error-box {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.page-title {
+    margin-bottom: 30px;
+    font-size: 28px;
+    text-align: center;
+}
+
+.post-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.post-card:hover {
+    transform: translateY(-3px);
+}
+
+.post-card h1,
+.post-card h2 {
+    margin-bottom: 15px;
+}
+
+.post-meta {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.post-name {
+    text-decoration: none;
+    color: #000612;
+}
+
+.post-card img.post-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 10px;
+    color: #0e0872;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+.pagination {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.pagination a {
+    padding: 8px 12px;
+    background: white;
+    border-radius: 6px;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    color: #333;
+}
+
+.pagination a:hover {
+    background: #0e0872;
+    color: white;
+}
+
+.pagination .active {
+    background: #0e0872;
+    color: white;
+}
+
+.comments {
+    margin-top: 30px;
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.comments h2 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    color: #0e0872;
+}
+
+.comment {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 12px 0;
+}
+
+.comment:last-child {
+    border-bottom: none;
+}
+
+.comment-author {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.comment-text {
+    color: #374151;
+}
+
+.comment-date {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+#comment-form {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#comment-form textarea {
+    resize: vertical;
+    min-height: 80px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+#comment-form button {
+    align-self: flex-end;
+    background: #0e0872;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#comment-form button:hover {
+    background: #0e0872;
+}
+
+.like-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #f3f4f6;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 15px;
+}
+
+.like-btn:hover {
+    background: #e0e7ff;
+}
+
+#like-count {
+    font-weight: 600;
+}
+
+.admin-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.admin-table,
+.admin-table th,
+.admin-table td,
+.admin-table tr {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-table tr td,
+.admin-table tr th {
+    padding: 12px;
+    background-color: #e6f0fc; 
+    color: #1f2937; 
+    border: 1px solid #dbdaff;
+}
+
+
+.admin-table th {
+    background-color: #f3f4f6; 
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.admin-table tr:nth-child(even) td {
+    background-color: #ffffff;
+}
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.admin-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.table-responsive, .admin-page {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; 
+}
+
+@media (max-width: 768px) {
+
+    .nav {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 100%;
+        max-width: 300px;
+        padding: 20px;
+        background: white;
+        flex-direction: column;
+        display: none;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    .nav.active {
+        display: flex;
+    }
+
+    .nav ul {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .burger {
+        display: flex;
+    }
+
+    .posts-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .post-card {
+        padding: 15px;
+    }
+
+    .post-card img.post-image {
+        max-height: 200px;
+    }
+
+    h1.page-title {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .post-card h2 {
+        font-size: 18px;
+    }
+
+    .post-meta {
+        font-size: 12px;
+        margin-bottom: 8px;
+    }
+
+    .post-card p {
+        font-size: 14px;
+    }
+
+    .read-more {
+        font-size: 14px;
+    }
+
+    .comments {
+        padding: 15px;
+    }
+
+    .comments h2 {
+        font-size: 18px;
+    }
+
+    .comment {
+        padding: 8px 0;
+    }
+
+    .comment-text {
+        font-size: 14px;
+    }
+
+    .comment-date {
+        font-size: 10px;
+    }
+
+    #comment-form textarea {
+        min-height: 60px;
+    }
+
+    #comment-form button {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+
+    .btn, .btn-outline, .btn-danger {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+
+
+    .like-btn {
+        padding: 6px 10px;
+        gap: 5px;
+    }
+
+    .pagination {
+        flex-direction: column;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .pagination a {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+
+        .admin-links {
+        flex-direction: column;
+        
+    }
+
+    .admin-links .btn,
+    .admin-links .btn-outline {
+        width: 100%;
+        text-align: center;
+    }
+
+
+    .admin-table th,
+    .admin-table td {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+     .table-responsive .admin-table {
+        width: 100%;
+        min-width: 600px; 
+        display: table;
+        box-shadow: none;
+    }
+
+    .table-responsive .admin-table th,
+    .table-responsive .admin-table td {
+        padding: 8px;
+        font-size: 12px;
+        white-space: nowrap; 
+    }
+
+    .form {
+        padding: 20px;
+        max-width: 100%;
+    }
+
+    .form h2 {
+        font-size: 22px;
+    }
+
+    .edit-post-page .admin-table .btn-danger {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+}
+
+main.main-content {
+    display: block !important;
+    justify-content: unset !important;
+    align-items: unset !important;
+    padding: 20px 0 !important;
+}
+
+main.main-content h1,
+main.main-content .admin-table {
+    text-align: left !important;
+    margin: 0 0 20px 0 !important;
+}
+
+main.main-content .edit-post-page h1 {
+    text-align: center !important; 
+    margin: 0 0 20px 0 !important; 
+}
+
+main.main-content .post-card {
+    max-width: 750px !important;
+    margin: 0 auto !important;
+}
